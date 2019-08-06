@@ -16,7 +16,7 @@ There are not many endpoints and socket events but enough to make Slaves and fro
 
 ## Master startup protocol
 
-When launched, there a sequence of event occurring before the service is accessible :
+When launched, there is a sequence of event occurring before the service is accessible :
 1. In case of crash/reboot instead of an initial boot, it is necessary to restore the state of Slaves and data used before this crash/reboot. The Master gather all the informations it was supposed to be aware of before its crash/restart in the APIStatus file which will be explained in the next part, but the main information would be :
   * All API’s being tested, so it needs to gather informations about these API’s such as its general infos (name, etc)
   * the Slaves currently testing an API and their state in the process of testing, so it needs to allow the Socket reconnection of these Slaves (explained below).
