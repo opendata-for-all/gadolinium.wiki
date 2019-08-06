@@ -1,5 +1,3 @@
-Back-end
-
 In this part, we will add documentation about back-end part of the tool, which contains **Master** and **Slaves**, these following will be documented : 
 * Overall code architecture description
 * The presentation of the APIStatus file
