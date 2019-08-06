@@ -240,3 +240,69 @@ Once the Master is back up online, it reads again all the APIStatus file, restor
 Here is a figure explaining the sequential events of this case :
 
 ![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/FIgure-7-SQMasterCrashProtocol.svg)
+
+# Code content and functions
+
+## Master folder
+
+In overall, the tool manages a list of API’s to be tested, display these in a dashboard while testing it in background, then allow the export of these results to the User. 
+The Master program is composed of :
+*	The `APIStatus` folder which contains :
+  * The `APIStatus.json` file which contains all current tested API’s data.
+	* The functions used to access or edit these data.
+* The `ExpressManagement` folder which contains  :
+  * The public folder contains the Angular compiled application.
+  * expressCreation is the file containing all the functions used for the Master start up.
+  * `expressEndpoint.js` is the file managing the express endpoints. For example, the behavior of the ‘`/OpenAPI`’ endpoint is described in this file.
+* The `GoogleCloudManagement` folder which contains :
+  * The functions to interact with Google Cloud Platform API for instance creation and management.
+  * The `GCPKeyFile.json` file which contains all the private keys to use the GCP API.
+  * The `regionList.json` file which lists all the datacenters of GCP with the location, region and zone names.
+* The `Parsers` folder which contains :
+  * The OpenAPI JSON parser for parsing JSON OpenAPI Specifications file. This parser transforms all API’s operation into an HTTP Request Object, necessary for the tests which gathers method, parameters, headers information.
+  * The PetStore parser, which does the same as OpenAPI JSON parser, but has hardcoded parameters value, for development purposes (as for FakeAPIParser).
+* The `SocketServerManagement` folder which contains :
+  * `socketServerCreation.js` which gathers the server creation and the ‘on client connection’ discrimination (WebClient and SlaveClient, explained later).
+  * `socketServerSlaveManagement.js` which contains all functions managing the Slave connection events (to be explained in a specific part)
+  * `socketServerWebClientManagement.js` which contains all functions managing the WebClient connection events :
+    * `APIStatus` : Send the APIStatus data to the client
+    * `deleteAPI` : Delete the API and all the Slaves currently testing it
+    * `openApiTestConfig` : Receive a new OpenAPI Test Configuration, store it, create the Slaves and wait them to connect.
+
+## Slave folder
+
+The Slave program is, briefly, the program which connects to the Master, waits for test information, execute the tests, and then shuts down.  
+For the first version of the OpenAPI Extension Proposal, only two non-functional properties are tested : **Latency** and **Uptime**.
+
+Here is a description of these two type of test.
+
+### Latency test
+
+The Latency test, according to the OpenAPI Extension Proposal, is the calculation of the time between the sending of a request to a certain operation and the return of the response.  
+The Slave will test the Latency of an API by requesting sequentially all its operations with the parameters and data decided by the Master. In fact, the Slave just get an object ready to be used by the HTTP NodeJS library.
+
+### Uptime test
+
+The Uptime test, according to the OpenAPI Extension Proposal, is the determination whether an API is available or not to handle requests. The Slave will test Uptime of an API by sending this OPTIONS request where :
+* The `openapihost` is the `host` parameter in the OpenAPI Specification file
+* The `openapibasepath` is the `basePath` parameter in the OpenAPI Specification file
+
+```HTTP
+OPTIONS / HTTP/1.1
+Host: https://openapihost/openapibasepath
+Content-Type: application/json; charset=utf-8
+```
+
+If the request gets a response before the `timeoutThreshold`, then the Slaves send a `true` value to the Master, `false` otherwise.
+
+### Multiple test
+
+Because of the existence of two execution type (_SlaveHandled_ and _MasterHandled_ slaves), there is a 'single' version of these two tests and a 'multiple' version one.  
+The 'single' version is simply the previous described test.  
+The 'multiple' version encompass the 'single' version by launching it the number of time the OpenAPITestConfiguration repetition parameter of the said test indicates it. Between each repetition, a timer is launched for a duration of the interval parameter of the test in the OpenAPITestConfiguration.
+
+### One last thing about the testing process
+
+A repetition is the fact of running a 'single' version of a test, but inside a test, there can be multiple records. See below the figure which show the succession of event sent from the Slaves to the Master.
+
+![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Figure-8-SuccessionSlaveMultipleSlave.png)
