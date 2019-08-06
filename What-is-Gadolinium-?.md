@@ -34,4 +34,4 @@ The Slaves are individual dynamic instance running a special program so as to te
 
 API testing means measurement, measurement means charts and data visualization.
 
-**_[Inject 3 Screenshot]_**
+![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Figure-3-DashboardScreenshot.png)
