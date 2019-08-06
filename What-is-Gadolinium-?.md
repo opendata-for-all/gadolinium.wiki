@@ -5,6 +5,8 @@ The particularity of this tool is the architecture employed for the process of t
 Thus, the tool relies on an external hosting service provider (such as Google Cloud Platform, Azure from Microsoft or Amazon Web Services) which is capable of quickly providing an instance of server in order to run the tool.  
 There is 2 different part in this tool, the back-end with all the Slaves and testing management, coded in NodeJS, and the front-end which displays a dashboard.
 
+![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Figure-1-GadoArchitecture.png)
+
 # The different actors in Gadolinium's interaction
 
 By the nature of this tool, multiple actors communicate with each other in the process of testing API’s, there are :
@@ -26,10 +28,10 @@ Thus, our testing tool must be *physically* running on different location around
 The Master is directly in contact with the User through the front-end interface but not with the tested API's. It controls the Slaves in there manner of testing the API's.  
 The Slaves are individual dynamic instance running a special program so as to test the API, so it is these which directly interact with the API's.
 
-
+![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Figure-2-Master-SlaveArchitecture.png)
 
 # The visible part : the dashboard
 
 API testing means measurement, measurement means charts and data visualization.
 
-**_[Inject Screenshot]_**
+**_[Inject 3 Screenshot]_**
