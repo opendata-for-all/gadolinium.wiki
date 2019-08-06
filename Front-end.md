@@ -1,5 +1,3 @@
-# Angular presentation
-
 Angular is a TypeScript-based framework for building Web pages.
 
 # The Dashboard interface
@@ -42,7 +40,7 @@ The *Uptime* visualization part displays, if uptime test has been ordered from t
 The *Latency* visualization part displays, if latency test has been ordered from the User, and if the testing process has begun, tree charts to allow visualization :
 1. A bar chart showing the average latency for each operation, for all zones combined.
 
-**_[Insert 16 Operation Time By Zones Screenshot]_**
+![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Figure-16-OperationTimeByZones.png)# Angular presentation
 
 2. A line chart showing the average latency of each operation over time, for all zones combined.
 
