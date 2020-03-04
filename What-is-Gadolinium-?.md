@@ -1,8 +1,11 @@
 # Overall presentation
 
-Gadolinium is a tool which allows testing non-functional properties of an OpenAPI described API, display in charts and exporting such test results as another OpenAPI Specifications file, extended by the non-functional properties OpenAPI Extension.  
+Gadolinium is a tool which allows testing non-functional properties of an OpenAPI described API, display in charts and exporting such test results as another OpenAPI Specifications file, extended by the non-functional properties OpenAPI Extension. 
+ 
 The particularity of this tool is the architecture employed for the process of testing an API. Because it is relevant to test the API from different part of the world, the tool uses a Master-Slave architecture, in which the Master controls and manages the Slaves which are testing the API.  
+
 Thus, the tool relies on an external hosting service provider (such as Google Cloud Platform, Azure from Microsoft or Amazon Web Services) which is capable of quickly providing an instance of server in order to run the tool.  
+
 There is 2 different part in this tool, the back-end with all the Slaves and testing management, coded in NodeJS, and the front-end which displays a dashboard.
 
 ![](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Figure-1-GadoArchitecture.png)
