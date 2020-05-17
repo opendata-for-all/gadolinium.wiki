@@ -64,4 +64,5 @@ The upright lines on the right represent the different states of the Slave
 
 An OpenAPI Test Configuration refers directly to the OpenAPI Extension proposal. It describes different parameters which will determine the process of testing an API. For this first version, it supports the same two *test types* which are **Latency** and **Uptime**. See the OpenAPI Extension Proposal for more information : 
 
-**_[Insert OpenAPI Extension Link]_**
+**_[See the Extension Proposal PDF](https://github.com/opendata-for-all/gadolinium/blob/master/documentation/Extension%20proposal.pdf)_**
+
